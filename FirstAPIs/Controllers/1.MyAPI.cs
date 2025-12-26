@@ -1,4 +1,4 @@
-﻿// https://localhost:7246/api/EmployeeV2
+﻿// https://localhost:7127/api/EmployeeV2
 
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +10,7 @@ public class EmployeeV2Controller
     {
     }
 
-    // GET: https://localhost:7246/api/EmployeeV2/GetEmployee1
+    // GET: https://localhost:7127/api/EmployeeV2/GetEmployee1
     [HttpGet]
     [Route("GetEmployee1")]
     public string GetEmployeeName_1()
@@ -18,7 +18,7 @@ public class EmployeeV2Controller
         return "Geyasri";
     }
 
-    // GET: https://localhost:7246/api/EmployeeV2/GetEmployee2
+    // GET: https://localhost:7127/api/EmployeeV2/GetEmployee2
     [HttpGet]
     [Route("GetEmployee2")]
     public string GetEmployeeName_2()

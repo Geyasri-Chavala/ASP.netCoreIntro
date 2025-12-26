@@ -15,14 +15,14 @@ namespace Introduction.Controllers
             new Student { Id = 3, Name = "Chavala", Course = "Python", Fees = 20000 }
         };
 
-        // GET: https://localhost:7246/api/Student
+        // GET: https://localhost:7127/api/Student
         [HttpGet]
         public IActionResult GetAllStudents()
         {
             return Ok(students);
         }
 
-        // GET: https://localhost:7246/api/Student/1
+        // GET: https://localhost:7127/api/Student/1
         [HttpGet("{id}")]
         public IActionResult GetStudentById(int id)
         {
