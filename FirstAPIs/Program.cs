@@ -1,25 +1,33 @@
-using FirstAPIs.Interfaces;
-using FirstAPIs.Services;
+using FirstAPIs.Controllers;
+//using FirstAPIs.Controllers.ASP.NetCore_intro.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ------------------------------------
+// Add services to the container
+// ------------------------------------
 
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<ISingletonCoffee, CoffeeService>();
+// Dependency Injection
+builder.Services.AddScoped<IPatientRepository, InMemoryPatientRepository>();
+// builder.Services.AddSingleton<IPatientRepository, InMemoryPatientRepository>();
+// builder.Services.AddTransient<IPatientRepository, InMemoryPatientRepository>();
 
-builder.Services.AddScoped<IScopedCoffee, CoffeeService>();
-
-
-builder.Services.AddTransient<ITransientCoffee, CoffeeService>();
-
-
-
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ------------------------------------
+// Configure the HTTP request pipeline
+// ------------------------------------
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.UseHttpsRedirection();
 
@@ -28,3 +36,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
